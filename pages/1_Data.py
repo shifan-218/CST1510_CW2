@@ -1,13 +1,16 @@
 import streamlit as st
 
+from app_model.theme import apply_theme, hero
+
 from app_model.db import connect_database
 from app_model.records import count_records, get_all_records, get_columns, search_records
 from app_model.session import require_login
 
 st.set_page_config(page_title="Data", layout="wide")
+apply_theme()
 require_login()
 
-st.title("Data")
+hero("Data", "Search and sort every record.")
 conn = connect_database()
 
 try:

@@ -1,14 +1,17 @@
 import pandas as pd
 import streamlit as st
 
+from app_model.theme import apply_theme, hero
+
 from app_model.db import connect_database
 from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record
 from app_model.session import require_login
 
 st.set_page_config(page_title="Manage", layout="wide")
+apply_theme()
 require_login()
 
-st.title("Manage the data")
+hero("Manage the data", "Add, edit or delete rows.")
 conn = connect_database()
 
 df = get_all_records(conn)

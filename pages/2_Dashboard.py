@@ -1,13 +1,16 @@
 import streamlit as st
 
+from app_model.theme import EMERALD, apply_theme, hero
+
 from app_model.db import connect_database
 from app_model.records import get_all_records
 from app_model.session import require_login
 
 st.set_page_config(page_title="Dashboard", layout="wide")
+apply_theme()
 require_login()
 
-st.title("Dashboard")
+hero("Dashboard", "Headline figures and trends for your filters.")
 conn = connect_database()
 df = get_all_records(conn)
 conn.close()
@@ -41,9 +44,9 @@ c3.metric(f"Highest {value}", df[value].max())
 # charts
 left, right = st.columns(2)
 left.subheader(f"Rows per {category}")
-left.bar_chart(df[category].value_counts())
+left.bar_chart(df[category].value_counts(), color=EMERALD)
 right.subheader(f"Average {value} per {category}")
-right.bar_chart(df.groupby(category)[value].mean())
+right.bar_chart(df.groupby(category)[value].mean(), color="#94A3B8")
 
 st.subheader(f"Every row: {value}")
-st.line_chart(df[value].reset_index(drop=True))
+st.line_chart(df[value].reset_index(drop=True), color=EMERALD)
