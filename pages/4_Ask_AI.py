@@ -3,12 +3,15 @@ import os
 
 import streamlit as st
 
+from app_model.theme import apply_theme, hero
+
 from app_model.ai import AI_PROVIDER, ask_ai
 from app_model.db import connect_database
 from app_model.records import get_all_records
 from app_model.session import require_login
 
 st.set_page_config(page_title="Ask AI", layout="wide")
+apply_theme()
 require_login()
 
 
@@ -19,11 +22,11 @@ def find_api_key():
         return key
     try:
         return st.secrets["AI_API_KEY"]
-    except Exception:          # no secrets file, or no such key
+    except Exception:         
         return None
 
 
-st.title("Ask AI about your data")
+hero("Ask AI about your data", "Put a question to your records in plain English.")
 st.caption(f"Provider: {AI_PROVIDER}")
 
 api_key = find_api_key()
