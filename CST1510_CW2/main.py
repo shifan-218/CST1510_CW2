@@ -1,6 +1,8 @@
 import streamlit as st
 
 from app_model.theme import apply_theme, clock, hero
+from pathlib import Path
+from app_model.records import count_records, load_csv
 
 from app_model.db import connect_database
 from app_model.schema import create_user_table
@@ -14,6 +16,24 @@ init_session()
 conn = connect_database()
 create_user_table(conn)
 
+# Automatically initialise the records database
+DATA_FOLDER = Path(__file__).parent / "DATA"
+csv_file = DATA_FOLDER / "raw.csv"
+
+cur = conn.cursor()
+cur.execute("""
+    SELECT name FROM sqlite_master
+    WHERE type='table' AND name='records'
+""")
+
+records_table_exists = cur.fetchone() is not None
+
+if csv_file.exists():
+    if not records_table_exists or count_records(conn) == 0:
+        load_csv(conn, csv_file)
+        st.success("Database records loaded successfully!")
+else:
+    st.warning("DATA/raw.csv was not found. Please upload your CSV file.")
 clock()
 
 hero("Data Insights", "Explore, chart and manage your records.")
