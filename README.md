@@ -25,7 +25,7 @@ Raw figures for more than 200 countries are hard to compare by eye. This app let
 - **Manage page** – add a row, edit a value or delete a row
 - **AI chat page** – questions about the data, answered by Groq (OpenAI is also supported)
 - **External data** – fetched from the disease.sh API and loaded from CSV
-- **Custom theme** – charcoal with emerald accents, and a clock on the home page
+- **Custom theme** – charcoal with emerald accents,neon, and a clock on the home page
 
 ## Tech Stack
 
@@ -128,5 +128,4 @@ Built for **CST1510**, Middlesex University Dubai.
 ## Acknowledgements
 
 - **Data:** [disease.sh](https://disease.sh/) COVID-19 API
-- **Libraries:** [requests](https://docs.python-requests.org/en/latest/index.html), [Streamlit](https://docs.streamlit.io/), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org/)
-- **Generative AI:** Claude (Anthropic) was used to restyle the app's theme and draft this README and the video script.
+- **Libraries:** [requests](https://docs.python-requests.org/en/latest/index.html), [Streamlit](https://docs.streamlit.io/), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org/), [matplotlib](https://matplotlib.org/), [ipykernel](https://ipython.readthedocs.io/en/stable/install/kernel_install.html), [openai](https://platform.openai.com/docs), [pytest](https://docs.pytest.org/)
