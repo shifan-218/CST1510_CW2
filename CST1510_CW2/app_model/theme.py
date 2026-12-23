@@ -74,24 +74,16 @@ def hero(title, subtitle=""):
 def _draw_clock():
     st.components.v1.html(
         """
-        <div id="clock" style="
-            color: #22E6E6;
-            font-family: 'Open Sans', sans-serif;
-            line-height: 1.1;
-            text-shadow: 0 0 22px #22E6E677;
-            margin-bottom: 1rem;
-        ">
-            <b id="time" style="font-size: clamp(4rem, 12vw, 7rem);">
-                --:--
-            </b>
-            <span id="date" style="display:block;font-size:1.4rem;"></span>
+        <div class="clock">
+            <b id="time">--:--</b>
+            <span id="date"></span>
         </div>
 
         <script>
             function updateClock() {
                 const now = new Date();
 
-                document.getElementById("time").textContent =
+                document.getElementById("time").innerHTML =
                     now.toLocaleTimeString("en-US", {
                         hour: "2-digit",
                         minute: "2-digit",
